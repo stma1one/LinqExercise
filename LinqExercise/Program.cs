@@ -2,6 +2,7 @@
 using LinqExercise.Extentions;
 using LinqExercise.Models;
 using System.Linq;
+
 namespace LinqExercise
 {
     public class Program
@@ -70,34 +71,61 @@ namespace LinqExercise
                 new Student() { Name = "Frank", Age = 24, grade = 92, ClassName = "Math" },
             };
 
+  int maxAge= MyExtentions.MaxBy(students,s=> s.Age);
+  int maxGrade=MyExtentions.MaxBy(students,(Student s)=>{return s.grade; });
+maxAge=students.MaxBy(s=>s.Age);
             #region דוגמאות LINQ
 
             //---Linq Methods---
             //Max
-            int maxGrade = students.Max((st) => st.grade);
-            Console.WriteLine(maxGrade);
-            double avg = students.Average(st => st.grade);
-            //FirstOrDefault
-            var stu = students.FirstOrDefault(st => st.Age > 23);
-            //SingleOrDefault
-            stu = students.SingleOrDefault(st => maxGrade == 100);
-            //where
-            List<Student> mathStudents = students.Where(student => student.ClassName == "Math").ToList();
-            //where Query
-            var ls=from student in mathStudents
-                   where student.Name == "Alice"
-                   select student.grade;
+            maxGrade = students.Max(s => s.Age);
 
+            //Avarage
+            double avg = students.Average(s => s.grade);
+            //FirstOrDefault
+           Student stu= students.FirstOrDefault(s => s.Age > 23);
+            //SingleOrDefault
+            stu = students.SingleOrDefault(s => s.grade > 100);
+            //where
+            Student[] ls = students.Where(s => s.grade > 90&&s.grade<=100).ToArray();
+			//where Query
+			//from= בדיוק כמו foreach
+			//select= מה האובייקט שמוחזר
+			//where= תנאי הסינון
+           
+			List<Student> mathStudents = (from student in students
+                                          where student.ClassName == "Math"
+                                          select student).ToList();                                  ToList()
 
             //OrderBy
-            students = students.OrderBy(x => x.grade).ToList();
+            students = students.OrderBy(s => s.grade).ToList();
+            students = students.OrderBy(s => s.grade).ThenBy((s => s.Age)).ToList();
+            //Any and All
+            bool isHundred = students.Any(s => s.grade == 100);
+            //Select
+            var persons = students.Where(s => s.grade > 90).Select(s => new { FullName=s.Name, s.ClassName }).ToList();
 
-            //Any
-            bool found = students.Any(x => x.grade < 60);
-            found = students.All(x=>x.grade > 60);
-			//Select
+            foreach (var p in persons)
             
+            {
 
+                Console.WriteLine($"{p.FullName}-{p.ClassName} ");
+			}
+
+			//groupby
+            // IGrouping is a 
+        
+			 var groupByClass = students.GroupBy(s => s.ClassName);
+            foreach (IGrouping<string, Student> p in groupByClass)
+            {
+				Console.WriteLine(p.Key+":");
+				Console.WriteLine("-------------");
+                foreach (var s in p)
+                {
+                    Console.WriteLine($"{s.Name}-{s.grade}");
+                }
+            }
+                 
 			#endregion
 			#endregion
 

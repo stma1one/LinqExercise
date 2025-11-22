@@ -161,8 +161,8 @@ namespace LinqExercise.Models
 		//1
 		public Monkey SearchMonkeyByName(string name)
 		{
-			return this.Monkeys.SingleOrDefault(m => m.Name == name);
-			
+			throw new NotImplementedException("not implemented yet");
+
 		}
 		//2
 		public List<Monkey> GetAllMonkeysPerLocation(string location)
@@ -178,7 +178,7 @@ namespace LinqExercise.Models
 		public List<Monkey> SortByLocattionAndName()
 		{
 
-			return this.Monkeys.OrderBy(m => m.Name).ThenBy(m => m.Location).ToList();
+			throw new NotImplementedException("not implemented yet");
 		}
 		//5
 		public Monkey SearchMonkeyByNameQuery(string name)
